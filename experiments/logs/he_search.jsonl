@@ -1,0 +1,10 @@
+{"layout": "plaintext", "units": 1164, "query_s": 0.0, "store_mb": 3.4, "max_abs_err": 0.0}
+{"layout": "per-unit", "units": 1164, "query_s": 29.758, "store_mb": 371.1, "max_abs_err": 2.1e-06}
+{"layout": "columns", "units": 1164, "query_s": 0.636, "store_mb": 244.8, "max_abs_err": 1.63e-07}
+{"layout": "columns-eq", "units": 1164, "query_s": 2.442, "store_mb": 244.8, "max_abs_err": 2.16e-07}
+{"layout": "plaintext", "units": 3907, "query_s": 0.001, "store_mb": 11.4, "max_abs_err": 0.0}
+{"layout": "per-unit", "units": 3907, "query_s": 100.461, "store_mb": 1245.6, "max_abs_err": 2.24e-06}
+{"layout": "columns", "units": 3907, "query_s": 0.638, "store_mb": 244.8, "max_abs_err": 2.3e-07}
+{"layout": "columns-eq", "units": 3907, "query_s": 2.459, "store_mb": 244.8, "max_abs_err": 2.03e-07}
+{"layout": "plaintext", "units": 20000, "query_s": 0.004, "store_mb": 58.6, "max_abs_err": 0.0}
+{"layout": "columns", "units": 20000, "query_s": 3.194, "store_mb": 1224.2, "max_abs_err": 2.32e-07}

@@ -1,0 +1,156 @@
+{
+  "paper": "DESIRES 2027 extended abstract, Sections 3 and 4",
+  "setup": {
+    "sessions": 4,
+    "transcript_turns": 1164,
+    "value_questions_end_of_day": 108,
+    "questions_per_session": {
+      "S1": 27,
+      "S2": 27,
+      "S3": 27,
+      "S4": 27
+    }
+  },
+  "models": {
+    "E2B": "gemma-4-E2B-it-Q4_0.gguf",
+    "E4B": "gemma-4-E4B-it-Q4_0.gguf",
+    "embeddings": "nomic-embed-text-v1.5.Q8_0.gguf",
+    "runtime": "llama.cpp b11624",
+    "pins": "code/models.json lists the download URL and SHA-256 of every model and of llama.cpp"
+  },
+  "search": "BM25 plus dense retrieval over the kept text, filled to 1,700 tokens per question (code/answer.py)",
+  "scoring": "correct if the answer states the asked value and does not also state the other value (code/score.py match)",
+  "accuracy": [
+    {
+      "store": "full",
+      "condition": "full transcript, no budget",
+      "reader": "gemma-4-e2b",
+      "n": 108,
+      "correct": 95,
+      "accuracy": 0.8796,
+      "paper_percent": 88,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "full",
+      "condition": "full transcript, no budget",
+      "reader": "gemma-4-e4b",
+      "n": 108,
+      "correct": 101,
+      "accuracy": 0.9352,
+      "paper_percent": 94,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "summaryS-1400-gemma",
+      "condition": "one summary per session written by Gemma 4 E2B, at most 1,400 tokens",
+      "reader": "gemma-4-e2b",
+      "n": 108,
+      "correct": 9,
+      "accuracy": 0.0833,
+      "paper_percent": 8,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "summaryS-1400-gemma",
+      "condition": "one summary per session written by Gemma 4 E2B, at most 1,400 tokens",
+      "reader": "gemma-4-e4b",
+      "n": 108,
+      "correct": 8,
+      "accuracy": 0.0741,
+      "paper_percent": 7,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "specific-1400",
+      "condition": "transcript turns with the most numbers, dates and names, up to 1,400 tokens per session",
+      "reader": "gemma-4-e2b",
+      "n": 108,
+      "correct": 73,
+      "accuracy": 0.6759,
+      "paper_percent": 68,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "specific-1400",
+      "condition": "transcript turns with the most numbers, dates and names, up to 1,400 tokens per session",
+      "reader": "gemma-4-e4b",
+      "n": 108,
+      "correct": 80,
+      "accuracy": 0.7407,
+      "paper_percent": 74,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "specific-280",
+      "condition": "transcript turns with the most numbers, dates and names, up to 280 tokens per session",
+      "reader": "gemma-4-e2b",
+      "n": 108,
+      "correct": 34,
+      "accuracy": 0.3148,
+      "paper_percent": 31,
+      "source": "data/answers.jsonl"
+    },
+    {
+      "store": "specific-280",
+      "condition": "transcript turns with the most numbers, dates and names, up to 280 tokens per session",
+      "reader": "gemma-4-e4b",
+      "n": 108,
+      "correct": 36,
+      "accuracy": 0.3333,
+      "paper_percent": 33,
+      "source": "data/answers.jsonl"
+    }
+  ],
+  "e4b_contexts_identical_to_e2b": "432 of 432",
+  "e4b_minus_e2b_points": {
+    "full": 5.6,
+    "summaryS-1400-gemma": -0.9,
+    "specific-1400": 6.5,
+    "specific-280": 1.9
+  },
+  "e2b_full_vs_e4b_selected_1400": {
+    "e2b_full_correct": 95,
+    "e4b_selected_correct": 80,
+    "only_e2b_full_correct": 24,
+    "only_e4b_selected_correct": 9
+  },
+  "summaries": {
+    "writer": "gemma-4-e2b",
+    "budget_tokens": 1400,
+    "tokens_per_session": {
+      "S1": 508,
+      "S2": 739,
+      "S3": 812,
+      "S4": 808
+    },
+    "mean_tokens": 717,
+    "values_present_in_summary": 9,
+    "values_asked": 108
+  },
+  "encrypted_search": {
+    "units": 1164,
+    "dimensions": 768,
+    "server_ranking_s": {
+      "plaintext": 0.0,
+      "encrypted_index_plain_query": 0.636,
+      "encrypted_index_encrypted_query": 2.442
+    },
+    "index_size_mib": {
+      "plaintext": 3.4,
+      "encrypted": 244.8
+    },
+    "download": {
+      "encrypted_mb": 3.58,
+      "decrypt_s": 0.0011,
+      "search_s": 0.0001
+    },
+    "download_first_run": {
+      "encrypted_mb": 3.58,
+      "decrypt_s": 0.0011,
+      "search_s": 0.0989
+    }
+  },
+  "paper_matches": true,
+  "mismatches": []
+}

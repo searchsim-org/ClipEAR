@@ -1,0 +1,22 @@
+{
+  "llama.cpp": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11624/llama-b11624-bin-ubuntu-x64.tar.gz",
+    "sha256": "ea40f171d28e7bba5e229cda45c1465531b2ef141a4ac6e55a5f3060edf5f11e"
+  },
+  "gemma-4-E2B-it-Q4_0.gguf": {
+    "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/b4243c156154b6dca9324415f8c7ccc098b4aed1/gemma-4-E2B-it-Q4_0.gguf",
+    "sha256": "8e30dff3ac4c8434c49a7036fa15564bdbb6044e42bf04550bf1a096ad7e6a52"
+  },
+  "gemma-4-E4B-it-Q4_0.gguf": {
+    "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/gemma-4-E4B-it-Q4_0.gguf",
+    "sha256": "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2"
+  },
+  "nomic-embed-text-v1.5.Q8_0.gguf": {
+    "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/0188c9bf409793f810680a5a431e7b899c46104c/nomic-embed-text-v1.5.Q8_0.gguf",
+    "sha256": "3e24342164b3d94991ba9692fdc0dd08e3fd7362e0aacc396a9a5c54a544c3b7"
+  },
+  "Qwen3-1.7B-Q4_K_M.gguf": {
+    "url": "https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/daeb8e2d528a760970442092f6bf1e55c3b659eb/Qwen3-1.7B-Q4_K_M.gguf",
+    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+  }
+}
